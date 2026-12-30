@@ -143,3 +143,6 @@ h1 span{position:relative;width:max-content}
 @keyframes beast{0%{opacity:0;filter:brightness(5) drop-shadow(0 0 60px #ff7a2b)}35%{opacity:1}100%{filter:brightness(1) drop-shadow(0 0 26px #ff5a1a4d)}}
 @keyframes glow{from{opacity:.45}to{opacity:1}}
 @media(max-width:600px){.arena{--s:340px;margin-top:76px}.boss{grid-template-columns:repeat(3,minmax(0,1fr))}.who{left:20px;bottom:2%}.boss b{font-size:17px}.boss span{font-size:14px}.beast.wide{height:calc(var(--s)*var(--h)*.68);bottom:calc(var(--s)*.27)}}
+/* 窄屏：状态分两行，给标题和特效按钮让出位置 */
+@media(max-width:480px){.top{gap:0 12px}.brand{flex:1 0 auto}.top .state{position:relative;max-width:calc(4em + 15px);padding-left:15px;font-size:13px;line-height:1.35}.top .state::before{position:absolute;left:0;top:5px;margin:0}}
+@media(max-width:340px){.top .brand{font-size:24px}}
