@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>神话：归来 Myth Reforged</title>
+<meta name="description" content="老友一起玩的怀旧神话服务器。公告、新手指南、职业、地图、石像战和首领。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 31 16 16 31 1 16z' fill='%237d1a11' stroke='%23ff8a3c' stroke-width='2'/%3E%3Cpath d='M16 7v18M11 12h10' stroke='%23f1e6d6' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top" data-site="name">神话：归来</a>
+  <nav aria-label="主菜单"><a href="#news">公告</a><a href="#race">职业</a><a href="#map">地图</a><a href="#war">石像与首领</a><a href="#shots">画面</a><a href="#start">新手</a><a href="#rules">规矩</a></nav>
+  <button id="fx" hidden>特效：开</button>
+  <span class="state" data-site="status">筹备中，还没开放</span>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="art"><img src="img/hero.webp" alt="人类战士举剑挡住兽族战士的铁拳，远处城堡燃烧" width="1556" height="704"><canvas id="fire" aria-hidden="true"></canvas><canvas id="sparks" aria-hidden="true"></canvas></div>
+  <div class="title">
+    <h1><span data-mark="0">神话</span><span data-mark="1">归来</span> <small data-site="en" lang="en">Myth Reforged</small></h1>
+    <div>
+      <p data-site="tagline">64 位重制，老友再聚</p>
+      <div class="acts"><a class="btn" href="#start">新手怎么开始</a><a class="btn alt" href="#news">看公告</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="news">
+  <div class="portal">
+    <aside class="side" aria-label="快速入口">
+      <h3>新手</h3><ul><li><a href="#start">开始游戏</a></li><li><a href="#keys">常用按键</a></li><li><a href="#map">练级路线</a></li></ul>
+      <h3>资料</h3><ul><li><a href="#race">人类职业</a></li><li><a href="#akkan">兽族职业</a></li><li><a href="#boss">首领位置</a></li></ul>
+      <h3>服务器</h3><ul><li><a href="#war">每周活动</a></li><li><a href="#rules">服务器规矩</a></li><li><a href="#faq">常见问题</a></li></ul>
+    </aside>
+    <div class="news">
+      <h2>公告</h2>
+      <div class="tabs"><button aria-pressed="true" data-k="all">全部</button><button aria-pressed="false" data-k="server">服务器</button><button aria-pressed="false" data-k="event">活动</button><button aria-pressed="false" data-k="tip">提示</button></div>
+      <details open data-k="server"><summary><b>服务器</b>正在筹备，先来看看</summary><p>还是熟悉的地图，还是当年一起砍怪的兄弟。不收费，不卖装备，只为老朋友留个回家的地方。开放时间定了会写在这里。</p></details>
+      <details data-k="event"><summary><b>活动</b>每周三、周六晚 8 点，三区石像战</summary><p>北京时间。这是约好碰头的时间，两族集合开打。石像平时也全天开放，两个人组队就能去。</p></details>
+      <details data-k="event"><summary><b>活动</b>每周日晚 8 点，组队打首领</summary><p>北京时间。首领平时也全天开放，没赶上活动不用急，约上队友随时能打。</p></details>
+      <details data-k="tip"><summary><b>提示</b>人物卡住了怎么办</summary><p>在聊天框输入 !unstuck，站着不动等 10 秒，再输入一次，就会回到储存点。</p></details>
+      <details data-k="tip"><summary><b>提示</b>宝石拖到蒸馏水上，就能合成药剂</summary><p>按 I 打开物品栏，把宝石拖到同档的蒸馏水上，看到亮白框时放手。不用去找铁匠。</p></details>
+    </div>
+    <aside aria-label="活动和排行">
+      <div class="box event"><p>下一场约定</p><p class="nm" id="evname">三区石像战</p><p id="cd">每周三、六、日</p><p id="evwhen">北京时间晚 8 点</p><p id="evlocal" hidden></p></div>
+      <div class="box"><h3>排行榜</h3><p>等级榜和公会榜，开服以后在这里公布。</p></div>
+      <div class="box"><h3>联系管理员</h3><p>QQ <span data-site="qq">781986305</span><br>忘记密码、注册失败、发现漏洞，都可以找。</p></div>
+    </aside>
+  </div>
+</section>
+
+<section class="races" id="race" aria-label="两族职业">
+  <div class="race"><img src="img/human.webp" alt="" loading="lazy">
+    <h2>人类</h2><p>从艾迪亚港口出发。10 级找训练师转职，每个职业有两条路。点头像看转职卡。</p>
+    <div class="jobs">
+      <div class="g2"><h3>战士</h3><ul><li><button data-full="img/job1.webp"><img src="img/face1.webp" alt="护卫转职卡" width="340" height="226" loading="lazy"><span>护卫</span></button></li><li><button data-full="img/job2.webp"><img src="img/face2.webp" alt="斗士转职卡" width="340" height="226" loading="lazy"><span>斗士</span></button></li></ul></div>
+      <div class="g2"><h3>盗贼</h3><ul><li><button data-full="img/job3.webp"><img src="img/face3.webp" alt="杀手转职卡" width="340" height="226" loading="lazy"><span>杀手</span></button></li><li><button data-full="img/job4.webp"><img src="img/face4.webp" alt="弓箭手转职卡" width="340" height="226" loading="lazy"><span>弓箭手</span></button></li></ul></div>
+      <div class="g2"><h3>魔法师</h3><ul><li><button data-full="img/job5.webp"><img src="img/face5.webp" alt="巫师转职卡" width="340" height="226" loading="lazy"><span>巫师</span></button></li><li><button data-full="img/job6.webp"><img src="img/face6.webp" alt="幻术师转职卡" width="340" height="226" loading="lazy"><span>幻术师</span></button></li></ul></div>
+      <div class="g2"><h3>术士</h3><ul><li><button data-full="img/job7.webp"><img src="img/face7.webp" alt="祭司转职卡" width="340" height="226" loading="lazy"><span>祭司</span></button></li><li><button data-full="img/job8.webp"><img src="img/face8.webp" alt="主教转职卡" width="340" height="226" loading="lazy"><span>主教</span></button></li></ul></div></div></div>
+  <div class="race" id="akkan"><img src="img/akkan.webp" alt="" loading="lazy">
+    <h2>兽族</h2><p>从雷汉地区出发。10 级转职，每个职业有三条路。点头像看转职卡。</p>
+    <div class="jobs">
+      <div class="g3"><h3>圣斗士</h3><ul><li><button data-full="img/job9.webp"><img src="img/face9.webp" alt="骑士转职卡" width="340" height="226" loading="lazy"><span>骑士</span></button></li><li><button data-full="img/job10.webp"><img src="img/face10.webp" alt="武士转职卡" width="340" height="226" loading="lazy"><span>武士</span></button></li><li><button data-full="img/job11.webp"><img src="img/face11.webp" alt="神射手转职卡" width="340" height="226" loading="lazy"><span>神射手</span></button></li></ul></div>
+      <div class="g3"><h3>审判官</h3><ul><li><button data-full="img/job12.webp"><img src="img/face12.webp" alt="魔斗士转职卡" width="340" height="226" loading="lazy"><span>魔斗士</span></button></li><li><button data-full="img/job13.webp"><img src="img/face13.webp" alt="冷血斗士转职卡" width="340" height="226" loading="lazy"><span>冷血斗士</span></button></li><li><button data-full="img/job14.webp"><img src="img/face14.webp" alt="无影者转职卡" width="340" height="226" loading="lazy"><span>无影者</span></button></li></ul></div></div></div>
+</section>
+
+<section class="band maps" id="map">
+  <h2>从 1 级到 99 级，走哪张地图</h2>
+  <p class="lead">两族各走各的路，65 级以后在肯娜碰面。点一段路线看地图。</p>
+  <div class="route">
+    <div class="row"><span>人类</span><div><button data-z="1" style="left:0;width:39.5%">1 区</button><button data-z="4" style="left:39.5%;width:25.5%">4 区</button><button data-z="8" style="left:65%;width:31%">8 区</button></div></div>
+    <div class="row"><span>兽族</span><div><button data-z="2" style="left:0;width:39.5%">2 区</button><button data-z="5" style="left:39.5%;width:25.5%">5 区</button><button data-z="8" style="left:65%;width:31%">8 区</button></div></div>
+    <div class="row"><span>战场</span><div><button data-z="3" style="left:70%;width:26%">3 区</button></div></div>
+    <div class="scale"><span>等级</span><div><i style="left:0">1</i><i style="left:40%">40</i><i style="left:65%">65</i><i style="left:100%">99</i></div></div>
+  </div>
+  <div class="zone"><div id="zbox"><img id="zimg" src="img/zone1.webp" alt="卡罗特兰地图" width="502" height="478"></div>
+    <div aria-live="polite"><h3 id="zname">卡罗特兰</h3><p id="zside">1 区，人类新手区</p>
+      <dl><div><dt>怪物等级</dt><dd id="zlv"></dd></div><div><dt>代表首领</dt><dd id="zboss"></dd></div></dl><p style="margin-top:18px" id="ztxt"></p></div></div>
+</section>
+
+<section class="band war" id="war">
+  <canvas id="warfx" aria-hidden="true"></canvas>
+  <h2>一周约三次，平时随时打</h2>
+  <p class="lead">下面是大家约好碰头的时间，都按北京时间。石像和首领全天开放，两三个人组队，什么时候去都行。</p>
+  <ul class="week"><li>周一</li><li>周二</li><li class="on">周三晚 8 点<strong>三区石像战</strong></li><li>周四</li><li>周五</li><li class="on">周六晚 8 点<strong>三区石像战</strong></li><li class="on">周日晚 8 点<strong>首领集结</strong></li></ul>
+  <div class="arena" id="boss">
+    <i class="floor" aria-hidden="true"></i>
+    <img class="beast" id="beast" src="img/boss-guard-0.webp" alt="远古守卫的游戏模型" width="736" height="760" loading="lazy">
+    <p class="who" aria-live="polite"><b id="bname">远古守卫</b><span id="bzone">45 级，1 区</span></p>
+  </div>
+  <ul class="boss" aria-label="选择首领"><li><button aria-pressed="true" data-b="guard" data-h="1.270" data-r="0.9684" data-x="0.4781" data-y="-0.0681"><img src="img/boss-guard-t.webp" alt="" width="260" height="260" loading="lazy"><b>远古守卫</b><span>45 级，1 区</span></button></li><li><button aria-pressed="false" data-b="nymbus" data-h="1.035" data-r="0.9469" data-x="0.5743" data-y="-0.0106"><img src="img/boss-nymbus-t.webp" alt="" width="260" height="260" loading="lazy"><b>火焰恶魔</b><span>45 级，2 区</span></button></li><li><button aria-pressed="false" data-b="lion" data-h="1.187" data-r="1.1316" data-x="0.5017" data-y="-0.0177"><img src="img/boss-lion-t.webp" alt="" width="260" height="260" loading="lazy"><b>狮子战士</b><span>70 级，4 区</span></button></li><li><button aria-pressed="false" data-b="sk" data-h="1.174" data-r="1.4759" data-x="0.5195" data-y="-0.0553"><img src="img/boss-sk-t.webp" alt="" width="260" height="260" loading="lazy"><b>骷髅王</b><span>70 级，5 区</span></button></li><li><button aria-pressed="false" data-b="seaman" data-h="0.864" data-r="1.0752" data-x="0.387" data-y="-0.0376"><img src="img/boss-seaman-t.webp" alt="" width="260" height="260" loading="lazy"><b>鱼人王</b><span>100 级，3 区</span></button></li><li><button aria-pressed="false" data-b="wing" data-h="0.846" data-r="1.7438" data-x="0.4777" data-y="0.0271"><img src="img/boss-wing-t.webp" alt="" width="260" height="260" loading="lazy"><b>复生恶魔</b><span>100 级，8 区</span></button></li></ul>
+</section>
+
+<section class="band" id="shots">
+  <h2>先看两处老地方</h2>
+  <p class="lead">64 位客户端里的实际画面，点开看大图。打怪、放技能和石像战的画面，拍好以后补上。</p>
+  <div class="shots">
+    <figure><button><img src="img/temple.webp" alt="山前的石像遗迹" loading="lazy" style="object-position:68% 50%"></button><figcaption>石像遗迹</figcaption></figure>
+    <figure><button><img src="img/stairs.webp" alt="树林间通向山顶的长石阶" loading="lazy"></button><figcaption>山中石阶</figcaption></figure>
+  </div>
+</section>
+
+<section class="band start" id="start">
+  <h2>新手怎么开始</h2>
+  <div class="cols">
+    <ol class="steps">
+      <li><h3>安装客户端</h3><p>现在还没开放。开服以后，这里会放下载入口。</p></li>
+      <li><h3>注册账号</h3><p>打开客户端，在登录画面注册。密码区分大小写，请自己记好。</p></li>
+      <li><h3>选人类或兽族</h3><p>先跟着新手区的任务走，1 到 40 级的任务都在那里。</p></li>
+      <li><h3>10 级转职</h3><p>回主城找本职业的训练师。点数加错了，以后可以用幻觉石和金币洗点。</p></li>
+      <li><h3>30 级建公会</h3><p>带 100 万金币找公会代表，公会名最多 5 个汉字。</p></li>
+    </ol>
+    <table id="keys"><tbody>
+      <tr><td><kbd>W A S D</kbd></td><td>移动，空格跳跃</td></tr><tr><td><kbd>R</kbd></td><td>自动奔跑</td></tr><tr><td><kbd>E</kbd></td><td>捡东西</td></tr>
+      <tr><td><kbd>1</kbd> 到 <kbd>0</kbd></td><td>快捷区。道具直接用，技能选好后按右键施展</td></tr><tr><td><kbd>Q</kbd></td><td>切换武器</td></tr>
+      <tr><td><kbd>I</kbd> <kbd>K</kbd> <kbd>G</kbd></td><td>物品栏、技能、公会</td></tr><tr><td><kbd>O</kbd></td><td>任务追踪</td></tr><tr><td><kbd>L</kbd></td><td>大地图</td></tr><tr><td><kbd>Y</kbd></td><td>组队和好友</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>聊天。/p 队伍，/g 公会，/s 密语，指令后面空一格</td></tr><tr><td><kbd>F12</kbd></td><td>截图</td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="band" id="rules">
+  <div class="cols" style="margin-top:0">
+    <div><h2>规矩就这几条</h2><ol class="rules"><li>免费开放，只图老朋友一起玩，不卖装备、不卖数值。</li><li>严禁外挂、加速、脚本，抓到直接封号。</li><li>严禁恶意刷物品、刷金币，违者清号处理。</li><li>发现漏洞请私下告诉管理员，不要传播、不要利用。</li><li>两族正常对战，朋友之间点到为止，别守尸、别堵门。</li><li>禁止辱骂、刷屏、冒充管理员。</li><li>账号自己保管好，密码别告诉别人。</li><li>有争议先找管理员，别在公屏吵架。</li><li>管理员只发活动奖励，不私下送装备。</li><li>玩得开心最重要，大家自觉。</li></ol></div>
+    <div id="faq"><h2>常见问题</h2><div>
+      <details><summary>忘记密码，或者注册失败</summary><p>联系管理员 QQ <span data-site="qq">781986305</span>。</p></details>
+      <details><summary>进不去游戏</summary><p>先用启动器检查更新，再修复客户端。还不行就联系管理员。</p></details>
+      <details><summary>密码对了却提示错误</summary><p>密码区分大小写，看看大写锁定和输入法。</p></details>
+      <details><summary>掉线了</summary><p>重新登录就能接着玩。经常掉线请联系管理员。</p></details>
+      <details><summary>强化失败会怎样</summary><p>失败会归零，镶好的宝石也会清空。+6 以上失败还可能损毁装备，而且不补偿，动手前先想好。</p></details>
+    </div></div>
+  </div>
+</section>
+</main>
+<footer><span class="brand" data-site="name">神话：归来</span><span data-site="en" lang="en">Myth Reforged</span><span>老友自建的怀旧服务器，免费，不卖装备。</span><a href="#top">回到顶部</a></footer>
+<dialog id="big" aria-label="大图"><img src="data:," alt=""></dialog>
+<script src="site.js"></script>
+<script defer src="img/hero-fx.js"></script>
+<script defer src="fx.js"></script>
+</body>
+</html>
