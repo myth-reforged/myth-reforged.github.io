@@ -146,3 +146,5 @@ h1 span{position:relative;width:max-content}
 /* 窄屏：状态分两行，给标题和特效按钮让出位置 */
 @media(max-width:480px){.top{gap:0 12px}.brand{flex:1 0 auto}.top .state{position:relative;max-width:calc(4em + 15px);padding-left:15px;font-size:13px;line-height:1.35}.top .state::before{position:absolute;left:0;top:5px;margin:0}}
 @media(max-width:340px){.top .brand{font-size:24px}}
+.all{position:relative;margin-top:22px;text-align:center}
+@media(min-width:821px) and (max-width:1070px){.top{flex-wrap:wrap;gap:0 16px}.brand{flex:1;line-height:52px}.top nav{order:3;flex:0 0 100%;margin:0 -13px}.top nav a{line-height:44px}html{scroll-padding-top:108px}}

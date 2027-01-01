@@ -21,6 +21,11 @@ const SITE = {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   for (const e of $$('[data-site]')) e.textContent = SITE[e.dataset.site];
   $$('[data-mark]').forEach(e => { e.textContent = SITE.mark[e.dataset.mark]; });
+}
+
+// 下面的只有首页才有
+if (document.querySelector('#news')) {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   document.title = `${SITE.name} ${SITE.en}`;
 
   // 公告分类
@@ -36,7 +41,7 @@ const SITE = {
     2: ['雷汉地区', '兽族新手区', '1 到 41 级', '兽族的起点。10 级回主城找训练师转职。', '火焰恶魔，45 级'],
     4: ['塞伊纳岛', '人类二岛', '39 到 65 级', '40 级左右跨海过来，跟着任务一路练到 65 级。', '狮子战士，70 级'],
     5: ['痛苦之岛', '兽族二岛', '39 到 65 级', '兽族 40 到 65 级练级和做任务的地方。', '骷髅王，70 级'],
-    8: ['肯娜', '两族公共高级区', '65 到 95 级', '两族在这里碰面。90 级以后没有常规任务，要靠组队刷怪冲满级。', '复生恶魔，100 级'],
+    8: ['肯娜', '两族公共高级区', '65 到 95 级', '两族在这里碰面。90 级以后没有常规任务，要靠组队刷怪冲满级。', '复生恶魔，115 级'],
     3: ['三区战场', '两族公共战场', '70 到 95 级', '石像战和高级首领都在这里，不是单纯练级的地图。', '鱼人王，100 级'],
   };
   const zs = $$('.route button');

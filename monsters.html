@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>怪物图鉴，神话：归来</title>
+<meta name="description" content="神话：归来的怪物图鉴。每只怪物的立体模型、等级、出没地图和位置，首领在哪里刷新。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 31 16 16 31 1 16z' fill='%237d1a11' stroke='%23ff8a3c' stroke-width='2'/%3E%3Cpath d='M16 7v18M11 12h10' stroke='%23f1e6d6' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="monsters.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./#top" data-site="name">神话：归来</a>
+  <nav aria-label="主菜单"><a href="./#news">公告</a><a href="./#race">职业</a><a href="./#map">地图</a><a href="./#war">石像与首领</a><a href="monsters.html" aria-current="page">怪物图鉴</a><a href="./#shots">画面</a><a href="./#start">新手</a><a href="./#rules">规矩</a></nav>
+  <span class="state" data-site="status">筹备中，还没开放</span>
+</header>
+
+<main class="zoo">
+<section class="list" aria-label="怪物列表">
+  <h1>怪物图鉴</h1>
+  <p class="lead">点一只怪物，它会立起来给你看。拖动可以转身，还能看它走路和攻击。</p>
+  <div class="pick">
+    <input id="q" type="search" placeholder="搜名字或等级" aria-label="搜名字或等级" autocomplete="off">
+    <div class="chips" id="kinds" role="group" aria-label="类别"><button aria-pressed="true" data-k="">全部</button><button aria-pressed="false" data-k="2">首领</button><button aria-pressed="false" data-k="1">头目</button></div>
+    <div class="chips" id="zones" role="group" aria-label="地图"><button aria-pressed="true" data-z="">所有地图</button></div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="cards" id="cards"></ul>
+</section>
+<section class="detail" id="detail" aria-label="怪物详情" tabindex="-1">
+  <div class="stage">
+    <i aria-hidden="true"></i><img id="pic" alt=""><canvas id="view" role="img" aria-label="怪物的立体模型"></canvas>
+    <p class="note" id="note" role="status"></p>
+    <button class="close" id="close" aria-label="关上，回到列表">×</button>
+    <div class="turn"><button id="left" aria-label="向左转">‹</button><button id="right" aria-label="向右转">›</button></div>
+  </div>
+  <div class="moves" id="moves" role="group" aria-label="动作"></div>
+  <div class="facts">
+    <div class="name"><h2 id="name"></h2><p id="level"></p></div>
+    <div class="chips" id="where" role="group" aria-label="出没的地图"></div>
+    <figure><div class="map"><img id="map" alt="" width="512" height="512"><svg id="dots" viewBox="0 0 512 512" aria-hidden="true"></svg></div><figcaption id="spot"></figcaption></figure>
+    <div class="steps"><button id="prev">上一只</button><button id="next">下一只</button></div>
+  </div>
+</section>
+</main>
+<footer><span class="brand" data-site="name">神话：归来</span><span data-site="en" lang="en">Myth Reforged</span><span>老友自建的怀旧服务器，免费，不卖装备。</span><a href="./">回到首页</a></footer>
+<script src="site.js?v=2"></script>
+<script src="mobs.js?v=1"></script>
+<script src="mob3d.js?v=1"></script>
+<script src="monsters.js?v=1"></script>
+</body>
+</html>
